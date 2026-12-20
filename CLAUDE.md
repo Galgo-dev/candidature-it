@@ -11,7 +11,7 @@
 - [x] **Phase 0** (Lead) : squelette, dépendances, `docker-compose` (db + base de test créée au démarrage), config Sequelize CLI (`src/config/database.cjs`, migrations en `.cjs` car le backend est en ESM).
 - [x] Phase 1 : Back et Front
 - [x] Phase 2 : QA et DevOps
-- [x] Phase 3 : intégration (Lead). Reste : pousser sur GitHub (CI) et déployer.
+- [x] Phase 3 : intégration (Lead). Reste : déployer.
 
 Démarrage local : `docker compose up -d db`, puis `cp backend/.env.example backend/.env` (remplacer `JWT_SECRET`) et `npm run dev` dans `backend/` et `frontend/`.
 
@@ -283,6 +283,6 @@ Tu es l'agent <NOM> du projet décrit dans CLAUDE.md.
 - [x] `docker compose up` lance la base, l'API et le front ; un seeder fournit un compte de démo.
 - [x] Toutes les routes du §6 sont implémentées et testées (nominal, 404, validation, isolation entre utilisateurs).
 - [x] Toutes les pages du §7 fonctionnent, avec leurs états de chargement et d'erreur.
-- [ ] La CI GitHub Actions est verte sur `main`.
+- [x] La CI GitHub Actions est verte sur `main`.
 - [ ] L'application est déployée, avec une URL de démo et un compte de test dans le README.
 - [x] Le README contient : capture d'écran, fonctionnalités, stack, lancement en local, choix d'architecture et raccourcis assumés (repris des commentaires `shortcut:`).
