@@ -1,4 +1,4 @@
-# Phase 0 : base de données seule. L'agent DevOps ajoute les services api et front en phase 2.
+# `docker compose up` : front sur http://localhost:8080, API sur http://localhost:3000.
 services:
   db:
     image: postgres:16-alpine
@@ -16,6 +16,41 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      CORS_ORIGIN: http://localhost:8080
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-candidatures}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      # Valeur par défaut de DEV uniquement : définir JWT_SECRET (env ou .env) pour tout autre usage.
+      JWT_SECRET: ${JWT_SECRET:-dev_only_insecure_secret_change_me}
+    # Migrations, puis seeder de démo (rejouable : recrée le compte demo@example.com), puis serveur.
+    command: sh -c "npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all && exec node src/server.js"
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  front:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
 
 volumes:
   db-data:
