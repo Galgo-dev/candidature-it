@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { deleteApplication, getApplication } from '../api/applications.js'
 import { apiError } from '../api/client.js'
 import { createStep, deleteStep, updateStep } from '../api/steps.js'
+import { StatusBadge } from '../components/Brand.jsx'
 import Fetched from '../components/Fetched.jsx'
 import StepForm from '../components/StepForm.jsx'
 import { useFetch } from '../hooks/useFetch.js'
@@ -52,60 +53,99 @@ export default function ApplicationDetailPage() {
     <Fetched state={state}>
       {(a) => (
         <>
-          <h1>{a.title}</h1>
-          <p>
-            <Link to={`/applications/${a.id}/edit`}>Modifier</Link>{' '}
-            <button type="button" onClick={removeApplication}>
-              Supprimer
-            </button>
-          </p>
+          <div className="page-head">
+            <div>
+              <h1>{a.title}</h1>
+              <p>
+                {a.company?.name}, {COMPANY_TYPES[a.company?.type]?.toLowerCase()}
+              </p>
+            </div>
+            <div className="actions">
+              <Link className="button" to={`/applications/${a.id}/edit`}>
+                Modifier
+              </Link>
+              <button type="button" className="danger" onClick={removeApplication}>
+                Supprimer
+              </button>
+            </div>
+          </div>
           {actionError && (
             <p role="alert" className="error">
               {actionError}
             </p>
           )}
-          <dl>
-            <dt>Entreprise</dt>
-            <dd>
-              {a.company?.name} ({COMPANY_TYPES[a.company?.type]})
-            </dd>
-            <dt>Statut</dt>
-            <dd>{STATUSES[a.status]}</dd>
-            <dt>Contrat</dt>
-            <dd>{CONTRACTS[a.contract]}</dd>
-            <dt>Télétravail</dt>
-            <dd>{REMOTES[a.remote] ?? '—'}</dd>
-            <dt>Source</dt>
-            <dd>{SOURCES[a.source]}</dd>
-            <dt>Stack</dt>
-            <dd>{a.stack.join(', ') || '—'}</dd>
-            <dt>Salaire (k€ brut annuel)</dt>
-            <dd>
-              {a.salary_min ?? '—'} à {a.salary_max ?? '—'}
-            </dd>
-            <dt>Candidature envoyée le</dt>
-            <dd>{formatDate(a.applied_at)}</dd>
-            <dt>Relance prévue le</dt>
-            <dd>{formatDate(a.next_action_at)}</dd>
-            <dt>Offre</dt>
-            <dd>
-              {a.job_url ? (
-                <a href={a.job_url} target="_blank" rel="noreferrer">
-                  {a.job_url}
-                </a>
-              ) : (
-                '—'
-              )}
-            </dd>
-            <dt>Notes</dt>
-            <dd className="notes">{a.notes || '—'}</dd>
+          <dl className="panel facts">
+            <div>
+              <dt>Statut</dt>
+              <dd>
+                <StatusBadge status={a.status}>{STATUSES[a.status]}</StatusBadge>
+              </dd>
+            </div>
+            <div>
+              <dt>Contrat</dt>
+              <dd>{CONTRACTS[a.contract]}</dd>
+            </div>
+            <div>
+              <dt>Télétravail</dt>
+              <dd>{REMOTES[a.remote] ?? '—'}</dd>
+            </div>
+            <div>
+              <dt>Salaire (k€ brut annuel)</dt>
+              <dd>
+                {a.salary_min ?? '—'} à {a.salary_max ?? '—'}
+              </dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>{SOURCES[a.source]}</dd>
+            </div>
+            <div>
+              <dt>Candidature envoyée le</dt>
+              <dd>{formatDate(a.applied_at)}</dd>
+            </div>
+            <div>
+              <dt>Relance prévue le</dt>
+              <dd>{formatDate(a.next_action_at)}</dd>
+            </div>
+            <div className="wide">
+              <dt>Stack</dt>
+              <dd>
+                {a.stack.length === 0 ? (
+                  '—'
+                ) : (
+                  <ul className="tags">
+                    {a.stack.map((tag) => (
+                      <li key={tag} className="tag">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </dd>
+            </div>
+            <div className="wide">
+              <dt>Offre</dt>
+              <dd>
+                {a.job_url ? (
+                  <a href={a.job_url} target="_blank" rel="noreferrer">
+                    {a.job_url}
+                  </a>
+                ) : (
+                  '—'
+                )}
+              </dd>
+            </div>
+            <div className="wide">
+              <dt>Notes</dt>
+              <dd className="notes">{a.notes || '—'}</dd>
+            </div>
           </dl>
 
           <h2>Étapes d'entretien</h2>
-          {a.steps.length === 0 && <p>Aucune étape pour le moment.</p>}
-          <ul className="steps">
+          {a.steps.length === 0 && <p className="muted">Aucune étape pour le moment.</p>}
+          <ol className="timeline">
             {a.steps.map((step) => (
-              <li key={step.id}>
+              <li key={step.id} data-outcome={step.outcome}>
                 {editing === step.id ? (
                   <StepForm
                     step={step}
@@ -118,25 +158,34 @@ export default function ApplicationDetailPage() {
                   />
                 ) : (
                   <>
-                    <strong>{STEP_TYPES[step.type]}</strong> · {OUTCOMES[step.outcome]} ·{' '}
-                    {step.scheduled_at
-                      ? new Date(step.scheduled_at).toLocaleString('fr-FR', {
-                          dateStyle: 'short',
-                          timeStyle: 'short',
-                        })
-                      : 'date non fixée'}
-                    {step.notes && ` · ${step.notes}`}{' '}
-                    <button type="button" onClick={() => setEditing(step.id)}>
-                      Modifier
-                    </button>{' '}
-                    <button type="button" onClick={() => removeStep(step.id)}>
-                      Supprimer
-                    </button>
+                    <strong>{STEP_TYPES[step.type]}</strong>
+                    <p className="muted">
+                      {OUTCOMES[step.outcome]},{' '}
+                      {step.scheduled_at
+                        ? new Date(step.scheduled_at).toLocaleString('fr-FR', {
+                            dateStyle: 'short',
+                            timeStyle: 'short',
+                          })
+                        : 'date non fixée'}
+                    </p>
+                    {step.notes && <p className="notes">{step.notes}</p>}
+                    <div className="actions">
+                      <button type="button" className="small" onClick={() => setEditing(step.id)}>
+                        Modifier
+                      </button>
+                      <button
+                        type="button"
+                        className="small danger"
+                        onClick={() => removeStep(step.id)}
+                      >
+                        Supprimer
+                      </button>
+                    </div>
                   </>
                 )}
               </li>
             ))}
-          </ul>
+          </ol>
           <h3>Ajouter une étape</h3>
           <StepForm
             onSubmit={async (body) => {

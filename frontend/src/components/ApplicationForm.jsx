@@ -45,7 +45,7 @@ export default function ApplicationForm({ application, companies, onSubmit }) {
   const field = (name) => ({ name, value: values[name], onChange, error: errors[name] })
 
   return (
-    <form onSubmit={form.submit((v) => onSubmit(toPayload(v)))}>
+    <form className="form-grid" onSubmit={form.submit((v) => onSubmit(toPayload(v)))}>
       <Field label="Intitulé du poste" required {...field('title')} />
       <SelectField
         label="Entreprise"

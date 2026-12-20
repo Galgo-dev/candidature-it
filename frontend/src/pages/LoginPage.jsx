@@ -1,4 +1,5 @@
 import { Link, Navigate } from 'react-router-dom'
+import Brand from '../components/Brand.jsx'
 import Field from '../components/Field.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useForm } from '../hooks/useForm.js'
@@ -12,6 +13,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth">
+      <Brand />
       <h1>Connexion</h1>
       <form onSubmit={form.submit(login)}>
         <Field

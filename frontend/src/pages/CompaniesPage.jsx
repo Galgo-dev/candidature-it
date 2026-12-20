@@ -76,12 +76,14 @@ export default function CompaniesPage() {
     <>
       <h1>Entreprises</h1>
       <h2>Ajouter une entreprise</h2>
-      <CompanyForm
-        onSubmit={async (body) => {
-          await createCompany(body)
-          state.reload()
-        }}
-      />
+      <div className="panel">
+        <CompanyForm
+          onSubmit={async (body) => {
+            await createCompany(body)
+            state.reload()
+          }}
+        />
+      </div>
       {actionError && (
         <p role="alert" className="error">
           {actionError}
@@ -93,7 +95,7 @@ export default function CompaniesPage() {
           companies.length === 0 ? (
             <p>Aucune entreprise pour le moment.</p>
           ) : (
-            <ul className="steps">
+            <ul className="rows">
               {companies.map((company) => (
                 <li key={company.id}>
                   {editing === company.id ? (
@@ -108,22 +110,32 @@ export default function CompaniesPage() {
                     />
                   ) : (
                     <>
-                      <strong>{company.name}</strong> · {COMPANY_TYPES[company.type]}
+                      <div className="grow">
+                        <span className="title">{company.name}</span>{' '}
+                        <span className="tag">{COMPANY_TYPES[company.type]}</span>
+                        {company.notes && <p className="muted">{company.notes}</p>}
+                      </div>
                       {company.website && (
-                        <>
-                          {' · '}
-                          <a href={company.website} target="_blank" rel="noreferrer">
-                            {company.website}
-                          </a>
-                        </>
+                        <a className="grow" href={company.website} target="_blank" rel="noreferrer">
+                          {company.website}
+                        </a>
                       )}
-                      {company.notes && ` · ${company.notes}`}{' '}
-                      <button type="button" onClick={() => setEditing(company.id)}>
-                        Modifier
-                      </button>{' '}
-                      <button type="button" onClick={() => remove(company)}>
-                        Supprimer
-                      </button>
+                      <div className="actions">
+                        <button
+                          type="button"
+                          className="small"
+                          onClick={() => setEditing(company.id)}
+                        >
+                          Modifier
+                        </button>
+                        <button
+                          type="button"
+                          className="small danger"
+                          onClick={() => remove(company)}
+                        >
+                          Supprimer
+                        </button>
+                      </div>
                     </>
                   )}
                 </li>
