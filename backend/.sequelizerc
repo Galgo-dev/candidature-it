@@ -1,0 +1,9 @@
+const path = require('path');
+
+// Fichiers en .cjs car le backend est en ESM et sequelize-cli charge sa config avec require.
+module.exports = {
+  config: path.resolve('src/config/database.cjs'),
+  'models-path': path.resolve('src/models'),
+  'migrations-path': path.resolve('migrations'),
+  'seeders-path': path.resolve('seeders'),
+};
