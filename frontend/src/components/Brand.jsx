@@ -3,10 +3,10 @@ export default function Brand() {
   return (
     <span className="brand">
       <svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true">
-        <path d="M6 6h22" stroke="#d5dbd8" strokeWidth="3" />
-        <circle cx="6" cy="6" r="4" fill="#fff" stroke="#7a8691" strokeWidth="3" />
-        <circle cx="17" cy="6" r="4" fill="#fff" stroke="#2f6fdb" strokeWidth="3" />
-        <circle cx="28" cy="6" r="5.5" fill="#0b5d57" />
+        <path d="M6 6h22" style={{ stroke: 'var(--line)' }} strokeWidth="3" />
+        <circle cx="6" cy="6" r="4" style={{ fill: 'var(--surface)' }} stroke="#8f9aa4" strokeWidth="3" />
+        <circle cx="17" cy="6" r="4" style={{ fill: 'var(--surface)' }} stroke="#5b93f0" strokeWidth="3" />
+        <circle cx="28" cy="6" r="5.5" style={{ fill: 'var(--pine)' }} />
       </svg>
       Candidatures IT
     </span>

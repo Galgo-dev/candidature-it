@@ -46,7 +46,7 @@ Règle Ponytail : on livre la plus petite version qui fait le cœur du travail, 
 
 ### Hors V1 (noté, pas codé)
 
-Contacts et recruteurs, import d'une offre depuis une URL, export CSV, notifications par e-mail, Kanban en glisser-déposer, connexion OAuth GitHub, TJM freelance, internationalisation, thème sombre.
+Contacts et recruteurs, import d'une offre depuis une URL, export CSV, notifications par e-mail, Kanban en glisser-déposer, connexion OAuth GitHub, TJM freelance, internationalisation. (Le thème sombre, d'abord hors V1, a été ajouté à la demande.)
 Une idée ne passe en V2 qu'une fois la V1 déployée.
 
 ---
