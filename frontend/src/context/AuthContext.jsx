@@ -16,7 +16,8 @@ export function AuthProvider({ children }) {
         .getMe(controller.signal)
         .then(setUser)
         .catch(() => {})
-        .finally(() => setLoading(false))
+        // Requête annulée (double effet de StrictMode) : la suivante décidera, sinon RequireAuth redirige trop tôt.
+        .finally(() => controller.signal.aborted || setLoading(false))
     }
     return () => {
       window.removeEventListener('auth:logout', onLogout)
